@@ -15,6 +15,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <Card className={cn("overflow-hidden shadow-sm hover:shadow-md transition-shadow", className)}>
         <CardContent className="p-0">
           <div className="aspect-square w-full relative bg-muted">
+            {product.image_url ? (
             <Image
               src={product.image_url}
               alt={product.title}
@@ -22,6 +23,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                No image
+              </div>
+            )}
           </div>
           <div className="p-4 space-y-2">
             <div className="space-y-1">

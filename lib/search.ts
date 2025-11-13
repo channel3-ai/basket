@@ -8,18 +8,29 @@ const client = new Channel3({
   apiKey: process.env.CHANNEL3_API_KEY,
 });
 
-export async function searchProducts(query: string): Promise<Product[]> {
+export async function searchProducts(
+  query?: string,
+  imageData?: string,
+  imageUrl?: string
+): Promise<Product[]> {
   "use cache";
   cacheTag("search-results");
   cacheLife("hours");
 
   try {
-    if (!query || query.trim() === "") {
+    // Ensure at least one search parameter is provided
+    const hasQuery = query && query.trim() !== "";
+    const hasImageData = imageData && imageData.trim() !== "";
+    const hasImageUrl = imageUrl && imageUrl.trim() !== "";
+
+    if (!hasQuery && !hasImageData && !hasImageUrl) {
       return [];
     }
 
     const products = await client.search.perform({
-      query: query.trim(),
+      query: hasQuery ? query.trim() : null,
+      base64_image: hasImageData ? imageData : null,
+      image_url: hasImageUrl ? imageUrl : null,
       limit: 20,
     });
 
