@@ -46,8 +46,8 @@ export default function SearchPageContent({ initialQuery = "" }: SearchPageConte
     <PromptInputProvider initialInput={query}>
       <div className="min-h-screen bg-background">
         <div className="search-container-top">
-          <div className="w-full max-w-7xl mx-auto relative flex items-center">
-            <Link href="/" className="absolute left-0 flex-shrink-0">
+          <div className="w-full max-w-7xl mx-auto flex items-center gap-2">
+            <Link href="/" className="flex-shrink-0">
               <Image
                 src="/wonton.png"
                 alt="Wonton"
@@ -56,9 +56,11 @@ export default function SearchPageContent({ initialQuery = "" }: SearchPageConte
                 className="hover:opacity-80 transition-opacity"
               />
             </Link>
-            <div className="w-full flex justify-center">
+            <div className="flex-1 flex justify-center">
               <SearchBar isCompact />
             </div>
+            {/* Spacer to keep SearchBar centered */}
+            <div className="flex-shrink-0 w-12" />
           </div>
         </div>
         <div className="product-grid-container">
