@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
 import { SearchBar } from "@/components/SearchBar";
 import { LazyBackgroundBeams } from "@/components/LazyBackgroundBeams";
+import { PoweredByChannel3 } from "@/components/PoweredByChannel3";
 
 export default function HomeContent() {
   // Restore scroll position when returning from product page
@@ -34,6 +35,7 @@ export default function HomeContent() {
               What can I help you find?
             </h1>
             <SearchBar />
+            <PoweredByChannel3 />
           </div>
         </div>
       </div>
