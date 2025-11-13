@@ -16,12 +16,15 @@ import {
 import { LiquidButton } from "@/components/ui/shadcn-io/liquid-button";
 import { ImageIcon, CornerDownLeftIcon, XIcon } from "lucide-react";
 import type { FormEvent } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { saveSearchImage, clearSearchImage, getSearchImage, type SearchImageData } from "@/lib/search-image";
+import { getImageHash } from "@/lib/image-hash";
+import { cn } from "@/lib/utils";
 
 export type SearchBarProps = {
   isCompact?: boolean;
   onSubmit?: (message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => void;
+  initialMode?: "quick" | "smart";
 };
 
 // Regex to detect image URLs in text
@@ -86,7 +89,7 @@ function CustomAttachmentPreview() {
 }
 
 // Inner component that has access to attachments context
-function SearchBarInner({ isCompact = false, onSubmit, handleSubmit }: SearchBarProps & { handleSubmit: any }) {
+function SearchBarInner({ isCompact = false, onSubmit, handleSubmit, searchMode, setSearchMode }: SearchBarProps & { handleSubmit: any; searchMode: 'quick' | 'smart'; setSearchMode: (mode: 'quick' | 'smart') => void }) {
   const attachments = usePromptInputAttachments();
   const controller = usePromptInputController();
   const isInitialMountRef = useRef(true);
@@ -125,18 +128,33 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit }: SearchBar
     }
   }, []); // Empty deps - only run once on mount
   
-  // Clear sessionStorage when attachment is removed
-  const prevFilesLengthRef = useRef(attachments.files.length);
+  // Track attachment changes and update sessionStorage
+  const prevFilesRef = useRef(attachments.files);
   useEffect(() => {
-    const prevLength = prevFilesLengthRef.current;
-    const currentLength = attachments.files.length;
-    prevFilesLengthRef.current = currentLength;
+    const prevFiles = prevFilesRef.current;
+    const currentFiles = attachments.files;
+    prevFilesRef.current = currentFiles;
     
-    // Only clear if we went from having files to no files (user removed)
-    if (prevLength > 0 && currentLength === 0) {
-      clearSearchImage();
+    // Skip if this is the initial mount restoration
+    if (!isInitialMountRef.current && prevFiles.length !== currentFiles.length) {
+      if (currentFiles.length === 0) {
+        // User removed the image
+        clearSearchImage();
+      } else if (currentFiles.length > 0 && currentFiles[0] !== prevFiles[0]) {
+        // User added a new image - convert to base64 and save immediately
+        const updateStoredImage = async () => {
+          try {
+            const file = currentFiles[0];
+            const base64 = await blobUrlToBase64(file.url);
+            saveSearchImage({ type: 'base64', data: base64 });
+          } catch (error) {
+            console.error('Error saving new image to sessionStorage:', error);
+          }
+        };
+        updateStoredImage();
+      }
     }
-  }, [attachments.files.length]);
+  }, [attachments.files]);
   
   // Watch for image URLs being pasted in the text input
   useEffect(() => {
@@ -157,8 +175,7 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit }: SearchBar
           // Remove the URL from the text input
           controller.textInput.setInput(textValue.replace(IMAGE_URL_REGEX, '').trim());
           
-          // Save to sessionStorage
-          saveSearchImage({ type: 'url', data: imageUrl });
+          // Don't save to sessionStorage here - let form submission handle it
         } catch (error) {
           console.error('Error loading image from URL:', error);
         }
@@ -183,6 +200,39 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit }: SearchBar
             <ImageUploadButton isCompact={isCompact} />
           )}
         </PromptInputTools>
+        {/* Search mode toggle - simple toggle with labels */}
+        <div className="flex items-center gap-2">
+          <span className={cn(
+            "text-[10px] font-medium transition-colors",
+            searchMode === 'quick' ? "text-foreground" : "text-muted-foreground"
+          )}>
+            Quick
+          </span>
+          <button
+            type="button"
+            onClick={() => setSearchMode(searchMode === 'quick' ? 'smart' : 'quick')}
+            className={cn(
+              "relative inline-flex h-5 w-9 items-center rounded-full transition-colors",
+              "bg-muted border border-input"
+            )}
+            role="switch"
+            aria-checked={searchMode === 'smart'}
+            aria-label="Toggle search mode"
+          >
+            <span
+              className={cn(
+                "inline-block h-3.5 w-3.5 transform rounded-full bg-background shadow-sm transition-transform border border-input",
+                searchMode === 'smart' ? "translate-x-[1.125rem]" : "translate-x-0.5"
+              )}
+            />
+          </button>
+          <span className={cn(
+            "text-[10px] font-medium transition-colors",
+            searchMode === 'smart' ? "text-foreground" : "text-muted-foreground"
+          )}>
+            Smart
+          </span>
+        </div>
         <LiquidButton 
           type="submit" 
           size="icon"
@@ -196,8 +246,34 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit }: SearchBar
   );
 }
 
-export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
+export function SearchBar({ isCompact = false, onSubmit, initialMode }: SearchBarProps) {
   const router = useRouter();
+  
+  // Search mode state with localStorage persistence
+  const [searchMode, setSearchMode] = useState<'quick' | 'smart'>(() => initialMode ?? 'quick');
+  
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
+    if (initialMode) {
+      setSearchMode(initialMode);
+      localStorage.setItem('searchMode', initialMode);
+      return;
+    }
+    
+    const savedMode = localStorage.getItem('searchMode') as 'quick' | 'smart' | null;
+    if (savedMode === 'quick' || savedMode === 'smart') {
+      setSearchMode(savedMode);
+    }
+  }, [initialMode]);
+  
+  // Save search mode to localStorage when it changes
+  const handleSetSearchMode = (mode: 'quick' | 'smart') => {
+    setSearchMode(mode);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('searchMode', mode);
+    }
+  };
 
   const handleSubmit = async (message: PromptInputMessage, event: FormEvent<HTMLFormElement>): Promise<void> => {
     // If custom onSubmit is provided, use it
@@ -231,6 +307,14 @@ export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
       }
     }
 
+    // Compute hash for the image (used for routing so cache keys update)
+    const imageHashParam = imageData
+      ? getImageHash(
+          imageData.type === 'base64' ? imageData.data : undefined,
+          imageData.type === 'url' ? imageData.data : undefined
+        )
+      : null;
+
     // Save image data to sessionStorage if present
     if (imageData) {
       saveSearchImage(imageData);
@@ -240,7 +324,9 @@ export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
 
     // Navigate to search page with query (or empty if image-only)
     if (queryText || imageData) {
-      router.push(`/search?q=${encodeURIComponent(queryText)}`);
+      const modeParam = searchMode === 'smart' ? '&mode=smart' : '';
+      const imageParam = imageHashParam ? `&img=${encodeURIComponent(imageHashParam)}` : '';
+      router.push(`/search?q=${encodeURIComponent(queryText)}${modeParam}${imageParam}`);
     }
     
     // Return a never-resolving promise to prevent PromptInput from auto-clearing
@@ -251,7 +337,13 @@ export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
   return (
     <div className="search-wrapper">
       <PromptInput onSubmit={handleSubmit} accept="image/*" syncHiddenInput>
-        <SearchBarInner isCompact={isCompact} onSubmit={onSubmit} handleSubmit={handleSubmit} />
+        <SearchBarInner 
+          isCompact={isCompact} 
+          onSubmit={onSubmit} 
+          handleSubmit={handleSubmit}
+          searchMode={searchMode}
+          setSearchMode={handleSetSearchMode}
+        />
       </PromptInput>
     </div>
   );

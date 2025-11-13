@@ -6,21 +6,95 @@ import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
 import { SearchBar } from "@/components/SearchBar";
 import { SearchResults } from "@/components/SearchResults";
 import { ProductGrid } from "@/components/ProductGrid";
-import { useEffect } from "react";
-import type { Product } from "@channel3/sdk/resources/products";
+import { SmartSearchThinking } from "@/components/SmartSearchThinking";
+import { useQuickSearch, useSmartQueries, useSmartSearchProducts } from "@/lib/useSearchQuery";
+import { useEffect, useState } from "react";
+import { getSearchImage, type SearchImageData } from "@/lib/search-image";
 
 type SearchPageContentProps = {
   query: string;
-  products: Product[];
+  mode: 'quick' | 'smart';
+  imageKey?: string;
 };
 
-export default function SearchPageContent({ query, products }: SearchPageContentProps) {
+export default function SearchPageContent({ query, mode, imageKey }: SearchPageContentProps) {
+  const [isHydrated, setIsHydrated] = useState(false);
+  const [storedImage, setStoredImage] = useState<SearchImageData | null>(null);
+  const [isImageReady, setIsImageReady] = useState(false);
+  
+  // Get image data from sessionStorage once we're on the client
   useEffect(() => {
-    // Store the current search URL in sessionStorage for back navigation
-    if (typeof window !== 'undefined' && query) {
-      sessionStorage.setItem('lastSearchUrl', `/search?q=${encodeURIComponent(query)}`);
+    setIsImageReady(false);
+    const imageData = getSearchImage();
+    setStoredImage(imageData);
+    setIsImageReady(true);
+  }, [query, mode, imageKey]);
+
+  const imageDataParam = storedImage?.type === 'base64' ? storedImage.data : undefined;
+  const imageUrlParam = storedImage?.type === 'url' ? storedImage.data : undefined;
+  
+  
+  // Quick search: simple one-step
+  const quickResult = useQuickSearch(
+    mode === 'quick' ? query : '',
+    imageDataParam,
+    imageUrlParam,
+    { enabled: isImageReady }
+  );
+  
+  // Smart search: two-step waterfall
+  // Step 1: Get AI-generated queries
+  const smartQueriesResult = useSmartQueries(
+    mode === 'smart' ? query : '',
+    imageDataParam,
+    imageUrlParam,
+    { enabled: isImageReady }
+  );
+  // Step 2: Use those queries to search for products
+  const smartProductsResult = useSmartSearchProducts(
+    mode === 'smart' ? smartQueriesResult.queries : [],
+    imageDataParam,
+    imageUrlParam,
+    { enabled: isImageReady }
+  );
+  
+  const quickData = isImageReady ? quickResult.data : undefined;
+  const smartData = isImageReady ? smartProductsResult.data : undefined;
+  
+  // Pick the right result based on mode
+  const products = mode === 'smart' ? smartData : quickData;
+  const isFetching = mode === 'smart'
+    ? (smartQueriesResult.isFetching || smartProductsResult.isFetching)
+    : quickResult.isFetching;
+  const queries = mode === 'smart' ? smartQueriesResult.queries : [];
+  const error = isImageReady
+    ? mode === 'smart'
+      ? smartQueriesResult.error || smartProductsResult.error
+      : quickResult.error
+    : null;
+  const isImageSizeError = error?.message?.includes("Body exceeded 1 MB limit");
+  
+  // Wait for client-side hydration
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
+  
+  // Show loading when fetching and no cached data
+  const isLoading = !isImageReady || (isFetching && !products);
+  
+  // Show queries when we have them during loading
+  const showQueries = mode === 'smart' && queries.length > 0 && isLoading;
+  
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
     }
-  }, [query]);
+    
+    if (products) {
+      sessionStorage.setItem("lastSearchUrl", window.location.pathname + window.location.search);
+    }
+  }, [products, query, mode, imageKey]);
+  
 
   return (
     <PromptInputProvider initialInput={query}>
@@ -38,19 +112,34 @@ export default function SearchPageContent({ query, products }: SearchPageContent
               />
             </Link>
             <div className="flex-1 flex justify-center">
-              <SearchBar isCompact />
+              <SearchBar isCompact initialMode={mode} />
             </div>
             {/* Spacer to keep SearchBar centered */}
             <div className="flex-shrink-0 w-12" />
           </div>
         </div>
         
-        <div className="product-grid-container">
-          <SearchResults count={products.length} />
-          <ProductGrid products={products} />
-        </div>
+        {/* Show loading or results */}
+        {(!isHydrated || isLoading) && !error ? (
+          <SmartSearchThinking 
+            mode={mode} 
+            queries={showQueries ? queries : []}
+          />
+        ) : error ? (
+          <div className="product-grid-container">
+            <p className="text-center text-sm text-muted-foreground">
+              {isImageSizeError
+                ? "The attached image is larger than 1 MB. Try using a smaller or more compressed image and search again."
+                : "We couldn't complete your search. Please try again in a moment."}
+            </p>
+          </div>
+        ) : (
+          <div className="product-grid-container">
+            <SearchResults count={products?.length || 0} />
+            <ProductGrid products={products || []} />
+          </div>
+        )}
       </div>
     </PromptInputProvider>
   );
 }
-

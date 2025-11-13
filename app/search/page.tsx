@@ -1,14 +1,24 @@
 import SearchPageContent from "./SearchPageContent";
-import { searchProducts } from "@/lib/search";
 
 type SearchPageProps = {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    mode?: string;
+    img?: string;
+  }>;
 };
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const { q = "" } = await searchParams;
-  const products = await searchProducts(q);
-  
-  return <SearchPageContent query={q} products={products} />;
-}
+  const params = await searchParams;
+  const query = params?.q ?? "";
+  const modeParam: "quick" | "smart" = params?.mode === "smart" ? "smart" : "quick";
+  const imageKey = params?.img ?? "";
 
+  return (
+    <SearchPageContent 
+      query={query}
+      mode={modeParam}
+      imageKey={imageKey}
+    />
+  );
+}

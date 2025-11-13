@@ -1,8 +1,11 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import type { ProductDetail } from "@channel3/sdk/resources/products";
 import { ProductImageGallery } from "@/components/ProductImageGallery";
 import { ProductCloseButton } from "@/components/ProductCloseButton";
@@ -12,6 +15,8 @@ export type ProductDetailsProps = {
 };
 
 export function ProductDetails({ product }: ProductDetailsProps) {
+  const router = useRouter();
+  
   // Get available images - use image_urls from API or fallback to variants
   const images = product.image_urls && product.image_urls.length > 0
     ? product.image_urls
@@ -193,10 +198,10 @@ export function ProductDetails({ product }: ProductDetailsProps) {
                     </h2>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {product.variants.map((variant, index) => (
-                        <a
+                        <button
                           key={index}
-                          href={`/product/${variant.product_id}`}
-                          className="group border border-border rounded-lg overflow-hidden hover:border-primary transition-colors"
+                          onClick={() => router.replace(`/product/${variant.product_id}`)}
+                          className="group border border-border rounded-lg overflow-hidden hover:border-primary transition-colors text-left"
                         >
                           <div className="aspect-square relative bg-muted">
                             <Image
@@ -212,7 +217,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
                               {variant.title}
                             </p>
                           </div>
-                        </a>
+                        </button>
                       ))}
                     </div>
                   </div>

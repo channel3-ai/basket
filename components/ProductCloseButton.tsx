@@ -8,16 +8,14 @@ export function ProductCloseButton() {
   const router = useRouter();
   
   const handleClose = () => {
-    // Check sessionStorage for the last search URL
-    if (typeof window !== 'undefined') {
-      const lastSearchUrl = sessionStorage.getItem('lastSearchUrl');
+    if (typeof window !== "undefined") {
+      const lastSearchUrl = sessionStorage.getItem("lastSearchUrl");
       if (lastSearchUrl) {
         router.push(lastSearchUrl);
         return;
       }
     }
     
-    // Otherwise, go to home
     router.push("/");
   };
 
