@@ -1,8 +1,29 @@
+"use client";
+
+import { useEffect } from "react";
 import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
 import { SearchBar } from "@/components/SearchBar";
 import { LazyBackgroundBeams } from "@/components/LazyBackgroundBeams";
 
 export default function HomeContent() {
+  // Restore scroll position when returning from product page
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    
+    const savedPosition = sessionStorage.getItem("scrollPosition");
+    if (savedPosition) {
+      const scrollY = parseInt(savedPosition, 10);
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        window.scrollTo(0, scrollY);
+        // Clean up the saved position
+        sessionStorage.removeItem("scrollPosition");
+      });
+    }
+  }, []);
+
   return (
     <PromptInputProvider>
       <div className="min-h-screen bg-background">

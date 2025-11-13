@@ -18,7 +18,6 @@ type SearchPageContentProps = {
 };
 
 export default function SearchPageContent({ query, mode, imageKey }: SearchPageContentProps) {
-  const [isHydrated, setIsHydrated] = useState(false);
   const [storedImage, setStoredImage] = useState<SearchImageData | null>(null);
   const [isImageReady, setIsImageReady] = useState(false);
   
@@ -75,13 +74,26 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
     : null;
   const isImageSizeError = error?.message?.includes("Body exceeded 1 MB limit");
   
-  // Wait for client-side hydration
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-  
   // Show loading when fetching and no cached data
   const isLoading = !isImageReady || (isFetching && !products);
+  
+  // Restore scroll position when returning from product page
+  useEffect(() => {
+    if (typeof window === "undefined" || isLoading) {
+      return;
+    }
+    
+    const savedPosition = sessionStorage.getItem("scrollPosition");
+    if (savedPosition) {
+      const scrollY = parseInt(savedPosition, 10);
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        window.scrollTo(0, scrollY);
+        // Clean up the saved position
+        sessionStorage.removeItem("scrollPosition");
+      });
+    }
+  }, [isLoading]);
   
   // Show queries when we have them during loading
   const showQueries = mode === 'smart' && queries.length > 0 && isLoading;
@@ -121,7 +133,7 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
         </div>
         
         {/* Show loading or results */}
-        {(!isHydrated || isLoading) && !error ? (
+        {isLoading && !error ? (
           <SmartSearchThinking 
             mode={mode} 
             queries={showQueries ? queries : []}

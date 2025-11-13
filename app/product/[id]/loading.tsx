@@ -3,9 +3,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function ProductLoading() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Close button skeleton */}
-      <div className="absolute right-4 top-4 z-10">
-        <Skeleton className="h-10 w-10 rounded-full" />
+      {/* Header with close button skeleton */}
+      <div className="sticky top-0 z-10 bg-background/80 backdrop-blur-sm border-b border-border">
+        <div className="container mx-auto px-4 py-3">
+          <Skeleton className="h-10 w-10 rounded-md" />
+        </div>
       </div>
 
       {/* Product details content */}

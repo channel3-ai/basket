@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,8 +12,15 @@ export type ProductCardProps = {
 };
 
 export function ProductCard({ product, className }: ProductCardProps) {
+  const handleClick = () => {
+    // Save current scroll position before navigating
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("scrollPosition", window.scrollY.toString());
+    }
+  };
+
   return (
-    <Link href={`/product/${product.id}`}>
+    <Link href={`/product/${product.id}`} onClick={handleClick}>
       <Card className={cn("overflow-hidden shadow-sm hover:shadow-md transition-shadow", className)}>
         <CardContent className="p-0">
           <div className="aspect-square w-full relative bg-muted">
