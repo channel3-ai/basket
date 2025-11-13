@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Wonton - Find Your Perfect Home Decor",
-  description: "Search and discover furniture and home decor with AI-powered search",
+  title: "Wonton - Shop Smarter with AI",
+  description: "Search and discover products with AI-powered search",
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
