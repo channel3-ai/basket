@@ -11,7 +11,13 @@ export const metadata: Metadata = {
   title: "Wonton - Find Your Perfect Home Decor",
   description: "Search and discover furniture and home decor with AI-powered search",
   icons: {
-    icon: "/wonton.png",
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
   },
 };
 
