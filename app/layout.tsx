@@ -10,6 +10,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Wonton - Find Your Perfect Home Decor",
   description: "Search and discover furniture and home decor with AI-powered search",
+  icons: {
+    icon: "/wonton.png",
+  },
 };
 
 export default function RootLayout({

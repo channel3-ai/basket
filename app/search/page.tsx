@@ -1,3 +1,5 @@
+import Link from "next/link";
+import Image from "next/image";
 import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
 import { SearchBar } from "@/components/SearchBar";
 import { SearchResults } from "@/components/SearchResults";
@@ -21,7 +23,20 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     <PromptInputProvider initialInput={query}>
       <div className="min-h-screen bg-background">
         <div className="search-container-top">
-          <SearchBar isCompact />
+          <div className="w-full max-w-7xl mx-auto relative flex items-center">
+            <Link href="/" className="absolute left-0 flex-shrink-0">
+              <Image
+                src="/wonton.png"
+                alt="Wonton"
+                width={48}
+                height={48}
+                className="hover:opacity-80 transition-opacity"
+              />
+            </Link>
+            <div className="w-full flex justify-center">
+              <SearchBar isCompact />
+            </div>
+          </div>
         </div>
         <div className="product-grid-container">
           <SearchResults count={products.length} />
