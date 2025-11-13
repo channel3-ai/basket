@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
   // Enable experimental features for better performance
   experimental: {
     optimizePackageImports: ['@channel3/sdk', 'lucide-react'],
+    staleTimes: {
+      // Extend prefetch cache TTL from 30s to 5 minutes for dynamic routes
+      dynamic: 300, // 5 minutes in seconds
+      static: 300,  // 5 minutes for static routes too
+    },
   },
 };
 
