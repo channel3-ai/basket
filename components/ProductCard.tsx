@@ -32,7 +32,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </div>
           <div className="p-4 space-y-2">
             <div className="space-y-1">
-              <h3 className="font-semibold text-sm leading-tight line-clamp-2">
+              <h3 className="font-semibold text-sm leading-tight line-clamp-2 min-h-[2.5rem]">
                 {product.title}
               </h3>
               <p className="text-muted-foreground text-xs uppercase tracking-wider">
