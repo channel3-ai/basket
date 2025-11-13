@@ -23,7 +23,7 @@ export type SearchBarProps = {
 export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
   const router = useRouter();
 
-  const handleSubmit = (message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (message: PromptInputMessage, event: FormEvent<HTMLFormElement>): Promise<void> | void => {
     // If custom onSubmit is provided, use it
     if (onSubmit) {
       onSubmit(message, event);
@@ -35,6 +35,10 @@ export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
     if (query) {
       router.push(`/search?q=${encodeURIComponent(query)}`);
     }
+    
+    // Return a never-resolving promise to prevent PromptInput from auto-clearing
+    // The input will be synced via the provider's initialInput prop when URL changes
+    return new Promise<void>(() => {});
   };
 
   return (

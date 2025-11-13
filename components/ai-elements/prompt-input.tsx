@@ -149,6 +149,11 @@ export function PromptInputProvider({
   const [textInput, setTextInput] = useState(initialTextInput);
   const clearInput = useCallback(() => setTextInput(""), []);
 
+  // Sync textInput when initialInput changes (e.g., URL changes)
+  useEffect(() => {
+    setTextInput(initialTextInput);
+  }, [initialTextInput]);
+
   // ----- attachments state (global when wrapped)
   const [attachements, setAttachements] = useState<
     (FileUIPart & { id: string })[]

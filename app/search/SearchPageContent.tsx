@@ -1,0 +1,73 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
+import { SearchBar } from "@/components/SearchBar";
+import { SearchResults } from "@/components/SearchResults";
+import { ProductGrid } from "@/components/ProductGrid";
+import { searchProducts } from "@/lib/search";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { Product } from "@channel3/sdk/resources/products";
+
+export default function SearchPageContent() {
+  const searchParams = useSearchParams();
+  const query = searchParams.get("q") || "";
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setIsLoading(true);
+      setProducts([]); // Clear products immediately when search changes
+      try {
+        const results = await searchProducts(query);
+        setProducts(results);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, [query]);
+
+  return (
+    <PromptInputProvider initialInput={query}>
+      <div className="min-h-screen bg-background">
+        <div className="search-container-top">
+          <div className="w-full max-w-7xl mx-auto relative flex items-center">
+            <Link href="/" className="absolute left-0 flex-shrink-0">
+              <Image
+                src="/wonton.png"
+                alt="Wonton"
+                width={48}
+                height={48}
+                className="hover:opacity-80 transition-opacity"
+              />
+            </Link>
+            <div className="w-full flex justify-center">
+              <SearchBar isCompact />
+            </div>
+          </div>
+        </div>
+        <div className="product-grid-container">
+          {isLoading ? (
+            <div className="flex items-center justify-center py-24">
+              <Shimmer className="text-sm text-muted-foreground font-normal" duration={2.5} spread={3}>
+                Searching...
+              </Shimmer>
+            </div>
+          ) : (
+            <>
+          <SearchResults count={products.length} />
+          <ProductGrid products={products} />
+            </>
+          )}
+        </div>
+      </div>
+    </PromptInputProvider>
+  );
+}
+

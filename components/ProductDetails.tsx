@@ -7,15 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import type { ProductData } from "@/components/ProductCard";
+import Image from "next/image";
+import type { Product } from "@channel3/sdk/resources/products";
 
 export type ProductDetailsProps = {
-  product: ProductData;
+  product: Product;
 };
 
 export function ProductDetails({ product }: ProductDetailsProps) {
   const router = useRouter();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  
+  // Get available images - use variants if available, otherwise just the main image
+  const images = product.variants && product.variants.length > 0
+    ? [product.image_url, ...product.variants.map(v => v.image_url)]
+    : [product.image_url];
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,16 +47,21 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           <div className="product-images-section">
             {/* Main image */}
             <Card className="mb-4 overflow-hidden">
-              <div
-                className="aspect-square w-full"
-                style={{ backgroundColor: product.images[selectedImageIndex] }}
-              />
+              <div className="aspect-square w-full relative bg-muted">
+                <Image
+                  src={images[selectedImageIndex]}
+                  alt={product.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
             </Card>
 
             {/* Thumbnail selector */}
-            {product.images.length > 1 && (
+            {images.length > 1 && (
               <div className="thumbnail-grid">
-                {product.images.map((image, index) => (
+                {images.map((image, index) => (
                   <button
                     key={index}
                     onClick={() => setSelectedImageIndex(index)}
@@ -59,10 +70,15 @@ export function ProductDetails({ product }: ProductDetailsProps) {
                       selectedImageIndex === index && "thumbnail-selected"
                     )}
                   >
-                    <div
-                      className="aspect-square w-full rounded-md"
-                      style={{ backgroundColor: image }}
-                    />
+                    <div className="aspect-square w-full rounded-md relative overflow-hidden bg-muted">
+                      <Image
+                        src={image}
+                        alt={`${product.title} view ${index + 1}`}
+                        fill
+                        className="object-cover"
+                        sizes="100px"
+                      />
+                    </div>
                   </button>
                 ))}
               </div>
@@ -75,7 +91,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               {/* Brand */}
               <div>
                 <p className="text-muted-foreground text-sm uppercase tracking-wider">
-                  {product.brand}
+                  {product.brand_name}
                 </p>
               </div>
 
@@ -89,33 +105,45 @@ export function ProductDetails({ product }: ProductDetailsProps) {
               {/* Price */}
               <div>
                 <p className="text-2xl font-semibold">
-                  ${product.price.toLocaleString()}
+                  ${product.price.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
 
               <Separator />
 
               {/* Description */}
-              <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wider mb-3">
-                  Description
-                </h2>
-                <p className="text-foreground/80 leading-relaxed">
-                  {product.description}
-                </p>
-              </div>
+              {product.description && (
+                <>
+                  <div>
+                    <h2 className="text-sm font-semibold uppercase tracking-wider mb-3">
+                      Description
+                    </h2>
+                    <p className="text-foreground/80 leading-relaxed">
+                      {product.description}
+                    </p>
+                  </div>
+                  <Separator />
+                </>
+              )}
 
-              <Separator />
-
-              {/* Dimensions */}
-              <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wider mb-3">
-                  Dimensions
-                </h2>
-                <p className="text-foreground/80">
-                  {product.dimensions}
-                </p>
-              </div>
+              {/* Categories */}
+              {product.categories && product.categories.length > 0 && (
+                <>
+                  <div>
+                    <h2 className="text-sm font-semibold uppercase tracking-wider mb-3">
+                      Categories
+                    </h2>
+                    <div className="flex flex-wrap gap-2">
+                      {product.categories.map((category, index) => (
+                        <span key={index} className="text-foreground/80 bg-muted px-3 py-1 rounded-full text-sm">
+                          {category}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <Separator />
+                </>
+              )}
 
               {/* Add to cart button (placeholder for future) */}
               <div className="pt-4">

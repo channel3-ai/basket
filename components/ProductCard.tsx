@@ -1,20 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-
-export type ProductData = {
-  id: string;
-  title: string;
-  brand: string;
-  price: number;
-  color: string;
-  images: string[];
-  description: string;
-  dimensions: string;
-};
+import type { Product } from "@channel3/sdk/resources/products";
 
 export type ProductCardProps = {
-  product: ProductData;
+  product: Product;
   className?: string;
 };
 
@@ -23,21 +14,26 @@ export function ProductCard({ product, className }: ProductCardProps) {
     <Link href={`/product/${product.id}`}>
       <Card className={cn("overflow-hidden shadow-sm hover:shadow-md transition-shadow", className)}>
         <CardContent className="p-0">
-          <div
-            className="aspect-square w-full"
-            style={{ backgroundColor: product.color }}
-          />
+          <div className="aspect-square w-full relative bg-muted">
+            <Image
+              src={product.image_url}
+              alt={product.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </div>
           <div className="p-4 space-y-2">
             <div className="space-y-1">
               <h3 className="font-semibold text-sm leading-tight line-clamp-2">
                 {product.title}
               </h3>
               <p className="text-muted-foreground text-xs uppercase tracking-wider">
-                {product.brand}
+                {product.brand_name}
               </p>
             </div>
             <p className="font-semibold text-base">
-              ${product.price.toLocaleString()}
+              ${product.price.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
           </div>
         </CardContent>

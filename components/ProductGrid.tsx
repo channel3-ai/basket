@@ -1,7 +1,8 @@
-import { ProductCard, type ProductData } from "@/components/ProductCard";
+import { ProductCard } from "@/components/ProductCard";
+import type { Product } from "@channel3/sdk/resources/products";
 
 export type ProductGridProps = {
-  products: ProductData[];
+  products: Product[];
 };
 
 export function ProductGrid({ products }: ProductGridProps) {
