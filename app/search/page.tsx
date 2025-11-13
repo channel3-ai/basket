@@ -1,14 +1,26 @@
 import { Suspense } from "react";
 import SearchPageContent from "./SearchPageContent";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 
-export default function SearchPage() {
+type SearchPageProps = {
+  searchParams: Promise<{ q?: string }>;
+};
+
+async function SearchPageWrapper({ searchParams }: SearchPageProps) {
+  const { q } = await searchParams;
+  return <SearchPageContent initialQuery={q} />;
+}
+
+export default function SearchPage({ searchParams }: SearchPageProps) {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-sm text-muted-foreground">Loading...</div>
+        <Shimmer className="text-sm text-muted-foreground font-normal" duration={2.5} spread={3}>
+          Loading...
+        </Shimmer>
       </div>
     }>
-      <SearchPageContent />
+      <SearchPageWrapper searchParams={searchParams} />
     </Suspense>
   );
 }

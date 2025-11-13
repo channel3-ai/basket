@@ -1,17 +1,21 @@
-import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { getProductById } from "@/lib/product";
 import { ProductDetails } from "@/components/ProductDetails";
-import { PLACEHOLDER_PRODUCTS } from "@/lib/placeholder-data";
+import { notFound } from "next/navigation";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 
-type ProductPageProps = {
+type PageProps = {
   params: Promise<{ id: string }>;
 };
 
-export default async function ProductPage({ params }: ProductPageProps) {
+async function ProductPageWrapper({ params }: PageProps) {
   const { id } = await params;
   
-  // Find product by ID from placeholder data
-  // TODO: Replace with API call in production
-  const product = PLACEHOLDER_PRODUCTS.find((p) => p.id === id);
+  if (!id || id.trim() === "") {
+    notFound();
+  }
+
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();
@@ -20,10 +24,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return <ProductDetails product={product} />;
 }
 
-// Generate static params for all products (optional, for static generation)
-export async function generateStaticParams() {
-  return PLACEHOLDER_PRODUCTS.map((product) => ({
-    id: product.id,
-  }));
+export default function ProductPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Shimmer className="text-sm text-muted-foreground font-normal" duration={2.5} spread={3}>
+          Loading product...
+        </Shimmer>
+      </div>
+    }>
+      <ProductPageWrapper params={params} />
+    </Suspense>
+  );
 }
 

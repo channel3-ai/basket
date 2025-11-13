@@ -12,9 +12,13 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Product } from "@channel3/sdk/resources/products";
 
-export default function SearchPageContent() {
+type SearchPageContentProps = {
+  initialQuery?: string;
+};
+
+export default function SearchPageContent({ initialQuery = "" }: SearchPageContentProps) {
   const searchParams = useSearchParams();
-  const query = searchParams.get("q") || "";
+  const query = searchParams.get("q") || initialQuery;
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,6 +35,11 @@ export default function SearchPageContent() {
     };
 
     fetchProducts();
+    
+    // Store the current search URL in sessionStorage
+    if (typeof window !== 'undefined' && query) {
+      sessionStorage.setItem('lastSearchUrl', `/search?q=${encodeURIComponent(query)}`);
+    }
   }, [query]);
 
   return (

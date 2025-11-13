@@ -16,7 +16,15 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'placehold.co',
       },
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
     ],
+  },
+  // Enable experimental features for better performance
+  experimental: {
+    optimizePackageImports: ['@channel3/sdk', 'lucide-react'],
   },
 };
 
