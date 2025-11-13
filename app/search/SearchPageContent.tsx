@@ -114,8 +114,27 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
     <PromptInputProvider key={`${query}-${imageKey}`} initialInput={query}>
       <div className="min-h-screen bg-background">
         <div className="search-container-top">
-          <div className="w-full max-w-7xl mx-auto flex items-center gap-2">
-            <div className="flex-1 flex justify-start">
+          {/* Mobile layout: stacked */}
+          <div className="w-full max-w-7xl mx-auto px-4 md:hidden">
+            <div className="flex items-center justify-between mb-2">
+              <Link href="/" className="flex-shrink-0">
+                <Image
+                  src="/wonton.png"
+                  alt="Wonton"
+                  width={48}
+                  height={48}
+                  className="hover:opacity-80 transition-opacity"
+                  priority
+                />
+              </Link>
+              <PoweredByChannel3 centered={false} showText={true} />
+            </div>
+            <SearchBar isCompact initialMode={mode} />
+          </div>
+          
+          {/* Desktop layout: centered with absolute positioning */}
+          <div className="hidden md:flex w-full max-w-7xl mx-auto relative items-center justify-center px-4">
+            <div className="absolute left-4 flex items-center">
               <Link href="/" className="flex-shrink-0">
                 <Image
                   src="/wonton.png"
@@ -127,11 +146,17 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
                 />
               </Link>
             </div>
-            <div className="flex-1 flex justify-center">
+            <div className="w-full max-w-2xl">
               <SearchBar isCompact initialMode={mode} />
             </div>
-            <div className="flex-1 flex justify-end">
-              <PoweredByChannel3 centered={false} />
+            <div className="absolute right-4 flex items-center">
+              {/* Show only logo between md (768px) and xl (1280px), full text on xl+ */}
+              <div className="xl:hidden">
+                <PoweredByChannel3 centered={false} showText={false} />
+              </div>
+              <div className="hidden xl:block">
+                <PoweredByChannel3 centered={false} showText={true} />
+              </div>
             </div>
           </div>
         </div>

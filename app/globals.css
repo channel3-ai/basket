@@ -183,7 +183,7 @@
   }
 
   .search-wrapper {
-    @apply w-full max-w-xl;
+    @apply w-full max-w-3xl;
   }
 
   .search-results-info {

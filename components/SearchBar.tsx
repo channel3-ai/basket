@@ -191,14 +191,15 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit, searchMode,
   return (
     <>
       {isCompact ? (
-        <div className="flex w-full items-stretch gap-2">
-          <div className="flex-shrink-0 flex items-center self-stretch pl-1">
+        <div className="flex w-full items-stretch gap-2 min-w-0">
+          <div className="flex-shrink-0 flex items-center self-stretch pl-1 min-h-[1.75rem]">
             {imageControl}
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0 max-w-full flex items-center min-h-[1.75rem] max-h-[1.75rem]">
             <PromptInputTextarea 
               placeholder="Search for home decor and furniture..."
-              className="min-h-[2.35rem] py-3 text-base"
+              className="!min-h-[1.75rem] !max-h-[1.75rem] !h-[1.75rem] min-w-0 w-full !field-sizing-fixed !px-0 !py-0 text-base !leading-[1.75rem] overflow-x-auto overflow-y-hidden whitespace-nowrap break-keep resize-none scrollbar-hide"
+              rows={1}
             />
           </div>
         </div>
@@ -360,7 +361,7 @@ export function SearchBar({ isCompact = false, onSubmit, initialMode }: SearchBa
         onSubmit={handleSubmit} 
         accept="image/*" 
         syncHiddenInput
-        groupClassName={isCompact ? "min-h-[3.75rem]" : undefined}
+        groupClassName={isCompact ? "min-h-[3.75rem] max-w-full" : undefined}
       >
         <SearchBarInner 
           isCompact={isCompact} 
