@@ -114,21 +114,23 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
     <PromptInputProvider key={`${query}-${imageKey}`} initialInput={query}>
       <div className="min-h-screen bg-background">
         <div className="search-container-top">
-          <div className="w-full max-w-7xl mx-auto flex items-center gap-2 justify-between">
-            <Link href="/" className="flex-shrink-0">
-              <Image
-                src="/wonton.png"
-                alt="Wonton"
-                width={48}
-                height={48}
-                className="hover:opacity-80 transition-opacity"
-                priority
-              />
-            </Link>
-            <div className="flex justify-center w-full max-w-3xl mx-2">
+          <div className="w-full max-w-7xl mx-auto flex items-center gap-2">
+            <div className="flex-1 flex justify-start">
+              <Link href="/" className="flex-shrink-0">
+                <Image
+                  src="/wonton.png"
+                  alt="Wonton"
+                  width={48}
+                  height={48}
+                  className="hover:opacity-80 transition-opacity"
+                  priority
+                />
+              </Link>
+            </div>
+            <div className="flex-1 flex justify-center">
               <SearchBar isCompact initialMode={mode} />
             </div>
-            <div className="flex-shrink-0">
+            <div className="flex-1 flex justify-end">
               <PoweredByChannel3 centered={false} />
             </div>
           </div>

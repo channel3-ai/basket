@@ -21,8 +21,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
   return (
     <Link href={`/product/${product.id}`} onClick={handleClick}>
-      <Card className={cn("overflow-hidden shadow-sm hover:shadow-md transition-shadow", className)}>
-        <CardContent className="p-0">
+      <Card className={cn("overflow-hidden shadow-sm hover:shadow-md transition-shadow h-full flex flex-col", className)}>
+        <CardContent className="p-0 flex flex-col h-full">
           <div className="aspect-square w-full relative bg-muted">
             {product.image_url ? (
             <Image
@@ -39,9 +39,9 @@ export function ProductCard({ product, className }: ProductCardProps) {
               </div>
             )}
           </div>
-          <div className="p-4 space-y-2">
+          <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
             <div className="space-y-1">
-              <h3 className="font-semibold text-sm leading-tight line-clamp-2 min-h-[2.5rem]">
+              <h3 className="font-semibold text-sm leading-tight line-clamp-2 h-[2.5rem]">
                 {product.title}
               </h3>
               <p className="text-muted-foreground text-xs uppercase tracking-wider">
