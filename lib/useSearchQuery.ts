@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { SearchQuery } from "@/lib/types/search";
 import { getImageHash } from "@/lib/image-hash";
 import type { Product } from "@channel3/sdk/resources/products";
+import { performSearch, generateSmartQueries, searchWithQueries } from "@/app/search/actions";
 
 type UseQuickSearchResult = {
   data: Product[] | undefined;
@@ -29,19 +30,9 @@ export function useQuickSearch(
   const { data, isFetching, error } = useQuery({
     queryKey: ["search", "quick", query, imageHash],
     queryFn: async () => {
-      const response = await fetch("/api/search/quick", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, imageData, imageUrl }),
-      });
-
-      if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
-        throw new Error(errorBody.message || "Quick search failed");
-      }
-
-      const result = await response.json();
-      return result.products as Product[];
+      // Call Server Action directly instead of going through API route
+      const products = await performSearch(query, imageData, imageUrl);
+      return products;
     },
     enabled: isEnabled, // Only run query if search term exists and we're ready
     staleTime: 5 * 60 * 1000, // 5 minutes
@@ -69,19 +60,9 @@ export function useSmartQueries(
   const { data, isFetching, error } = useQuery({
     queryKey: ["search", "smart-queries", query, imageHash],
     queryFn: async () => {
-      const response = await fetch("/api/search/smart/queries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, imageData, imageUrl }),
-      });
-
-      if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
-        throw new Error(errorBody.message || "Smart query generation failed");
-      }
-
-      const result = await response.json();
-      return result.queries as SearchQuery[];
+      // Call Server Action directly instead of going through API route
+      const queries = await generateSmartQueries(query, imageData, imageUrl);
+      return queries;
     },
     enabled: isEnabled,
     staleTime: 5 * 60 * 1000, // 5 minutes
@@ -110,19 +91,9 @@ export function useSmartSearchProducts(
   const { data, isFetching, error } = useQuery({
     queryKey: ["search", "smart-products", cacheKey, imageHash],
     queryFn: async () => {
-      const response = await fetch("/api/search/smart/products", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ queries, imageData, imageUrl }),
-      });
-
-      if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
-        throw new Error(errorBody.message || "Smart product search failed");
-      }
-
-      const result = await response.json();
-      return result.products as Product[];
+      // Call Server Action directly instead of going through API route
+      const products = await searchWithQueries(queries, imageData, imageUrl);
+      return products;
     },
     enabled: isEnabled, // Only run when we have queries and we're ready
     staleTime: 5 * 60 * 1000, // 5 minutes
