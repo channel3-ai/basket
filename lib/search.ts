@@ -31,7 +31,10 @@ export async function searchProducts(
       query: hasQuery ? query.trim() : undefined,
       base64_image: hasImageData ? imageData : undefined,
       image_url: hasImageUrl ? imageUrl : undefined,
-      limit: 20,
+      limit: 50,
+      filters: {
+        availability: ["InStock", "LimitedAvailability", "PreOrder"],
+      },
     });
 
     return products;
