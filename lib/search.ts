@@ -28,9 +28,9 @@ export async function searchProducts(
     }
 
     const products = await client.search.perform({
-      query: hasQuery ? query.trim() : null,
-      base64_image: hasImageData ? imageData : null,
-      image_url: hasImageUrl ? imageUrl : null,
+      query: hasQuery ? query.trim() : undefined,
+      base64_image: hasImageData ? imageData : undefined,
+      image_url: hasImageUrl ? imageUrl : undefined,
       limit: 20,
     });
 

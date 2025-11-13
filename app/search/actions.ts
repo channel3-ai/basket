@@ -38,9 +38,15 @@ For each generated query, decide intelligently whether the image should be inclu
 - Exclude it if it's irrelevant or would overly narrow results.`;
 
     // Build the user message with image if present
-    const userMessage: Array<{ type: "text"; text: string } | { type: "image"; image: string }> = [
-      { type: "text" as const, text: `Query: "${query}"` }
-    ];
+    const userMessage: Array<{ type: "text"; text: string } | { type: "image"; image: string }> = [];
+    
+    // Only add query text if it's not empty
+    if (query && query.trim() !== "") {
+      userMessage.push({ type: "text" as const, text: `Query: "${query}"` });
+    } else if (hasImage) {
+      // If there's only an image, add a prompt asking the AI to describe what it sees
+      userMessage.push({ type: "text" as const, text: "Generate search queries based on this image. Identify the product type, style, color, and other relevant attributes to create effective product search queries." });
+    }
     
     if (imageData) {
       userMessage.push({ type: "image" as const, image: imageData });

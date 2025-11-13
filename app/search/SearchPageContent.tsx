@@ -98,7 +98,7 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
   
 
   return (
-    <PromptInputProvider initialInput={query}>
+    <PromptInputProvider key={`${query}-${imageKey}`} initialInput={query}>
       <div className="min-h-screen bg-background">
         <div className="search-container-top">
           <div className="w-full max-w-7xl mx-auto flex items-center gap-2">

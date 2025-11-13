@@ -93,6 +93,9 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit, searchMode,
   const attachments = usePromptInputAttachments();
   const controller = usePromptInputController();
   const isInitialMountRef = useRef(true);
+  const imageControl = (!isCompact && attachments.files.length > 0)
+    ? <CustomAttachmentPreview />
+    : <ImageUploadButton isCompact={isCompact} />;
   
   // Restore image from sessionStorage ONLY on initial mount
   useEffect(() => {
@@ -187,60 +190,77 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit, searchMode,
   
   return (
     <>
-      <PromptInputTextarea 
-        placeholder="Search for home decor and furniture..."
-        className={isCompact ? "min-h-[2.75rem] py-2.5 text-base" : "text-2xl py-5"}
-      />
-      <PromptInputFooter align={isCompact ? "inline-end" : "block-end"}>
-        <PromptInputTools>
-          {/* Show preview in tools section for both modes */}
-          {!isCompact && attachments.files.length > 0 ? (
-            <CustomAttachmentPreview />
-          ) : (
-            <ImageUploadButton isCompact={isCompact} />
-          )}
-        </PromptInputTools>
-        {/* Search mode toggle - simple toggle with labels */}
-        <div className="flex items-center gap-2">
-          <span className={cn(
-            "text-[10px] font-medium transition-colors",
-            searchMode === 'quick' ? "text-foreground" : "text-muted-foreground"
-          )}>
-            Quick
-          </span>
-          <button
-            type="button"
-            onClick={() => setSearchMode(searchMode === 'quick' ? 'smart' : 'quick')}
-            className={cn(
-              "relative inline-flex h-5 w-9 items-center rounded-full transition-colors",
-              "bg-muted border border-input"
-            )}
-            role="switch"
-            aria-checked={searchMode === 'smart'}
-            aria-label="Toggle search mode"
-          >
-            <span
-              className={cn(
-                "inline-block h-3.5 w-3.5 transform rounded-full bg-background shadow-sm transition-transform border border-input",
-                searchMode === 'smart' ? "translate-x-[1.125rem]" : "translate-x-0.5"
-              )}
+      {isCompact ? (
+        <div className="flex w-full items-stretch gap-2">
+          <div className="flex-shrink-0 flex items-center self-stretch pl-1">
+            {imageControl}
+          </div>
+          <div className="flex-1">
+            <PromptInputTextarea 
+              placeholder="Search for home decor and furniture..."
+              className="min-h-[2.35rem] py-3 text-base"
             />
-          </button>
-          <span className={cn(
-            "text-[10px] font-medium transition-colors",
-            searchMode === 'smart' ? "text-foreground" : "text-muted-foreground"
-          )}>
-            Smart
-          </span>
+          </div>
         </div>
-        <LiquidButton 
-          type="submit" 
-          size="icon"
-          variant="default"
-          aria-label="Submit"
-        >
-          <CornerDownLeftIcon className="size-4" />
-        </LiquidButton>
+      ) : (
+        <PromptInputTextarea 
+          placeholder="Search for home decor and furniture..."
+          className="text-2xl py-5"
+        />
+      )}
+      <PromptInputFooter align={isCompact ? "inline-end" : "block-end"}>
+        {!isCompact && (
+          <PromptInputTools>
+            {imageControl}
+          </PromptInputTools>
+        )}
+        <div className="flex items-center gap-2">
+          {/* Search mode toggle - simple toggle with labels */}
+          <div className="flex items-center gap-2">
+            <span className={cn(
+              "text-[10px] font-medium transition-colors",
+              searchMode === 'quick' ? "text-foreground" : "text-muted-foreground"
+            )}>
+              Quick
+            </span>
+            <button
+              type="button"
+              onClick={() => setSearchMode(searchMode === 'quick' ? 'smart' : 'quick')}
+              className={cn(
+                "relative inline-flex h-5 w-9 items-center rounded-full border transition-colors",
+                searchMode === 'smart'
+                  ? "bg-primary/80 border-primary shadow-sm"
+                  : "bg-muted border-input"
+              )}
+              role="switch"
+              aria-checked={searchMode === 'smart'}
+              aria-label="Toggle search mode"
+            >
+              <span
+                className={cn(
+                  "inline-block h-3.5 w-3.5 transform rounded-full shadow-sm transition-transform transition-colors border",
+                  searchMode === 'smart'
+                    ? "translate-x-[1.125rem] bg-primary-foreground border-primary-foreground/70"
+                    : "translate-x-0.5 bg-background border-input"
+                )}
+              />
+            </button>
+            <span className={cn(
+              "text-[10px] font-medium transition-colors",
+              searchMode === 'smart' ? "text-foreground" : "text-muted-foreground"
+            )}>
+              Smart
+            </span>
+          </div>
+          <LiquidButton 
+            type="submit" 
+            size="icon"
+            variant="default"
+            aria-label="Submit"
+          >
+            <CornerDownLeftIcon className="size-4" />
+          </LiquidButton>
+        </div>
       </PromptInputFooter>
     </>
   );
@@ -336,7 +356,12 @@ export function SearchBar({ isCompact = false, onSubmit, initialMode }: SearchBa
 
   return (
     <div className="search-wrapper">
-      <PromptInput onSubmit={handleSubmit} accept="image/*" syncHiddenInput>
+      <PromptInput 
+        onSubmit={handleSubmit} 
+        accept="image/*" 
+        syncHiddenInput
+        groupClassName={isCompact ? "min-h-[3.75rem]" : undefined}
+      >
         <SearchBarInner 
           isCompact={isCompact} 
           onSubmit={onSubmit} 

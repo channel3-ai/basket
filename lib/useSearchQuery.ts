@@ -23,7 +23,8 @@ export function useQuickSearch(
 ): UseQuickSearchResult {
   // Use a small hash instead of the full image data for cache key
   const imageHash = getImageHash(imageData, imageUrl);
-  const isEnabled = (options?.enabled ?? true) && !!query;
+  const hasSearchInput = !!query || !!imageData || !!imageUrl;
+  const isEnabled = (options?.enabled ?? true) && hasSearchInput;
   
   const { data, isFetching, error } = useQuery({
     queryKey: ["search", "quick", query, imageHash],
@@ -62,7 +63,8 @@ export function useSmartQueries(
 ) {
   // Use a small hash instead of the full image data for cache key
   const imageHash = getImageHash(imageData, imageUrl);
-  const isEnabled = (options?.enabled ?? true) && !!query;
+  const hasSearchInput = !!query || !!imageData || !!imageUrl;
+  const isEnabled = (options?.enabled ?? true) && hasSearchInput;
   
   const { data, isFetching, error } = useQuery({
     queryKey: ["search", "smart-queries", query, imageHash],
