@@ -894,17 +894,17 @@ export const PromptInputHeader = ({
   />
 );
 
-export type PromptInputFooterProps = Omit<
-  ComponentProps<typeof InputGroupAddon>,
-  "align"
->;
+export type PromptInputFooterProps = ComponentProps<typeof InputGroupAddon> & {
+  align?: "inline-start" | "inline-end" | "block-start" | "block-end";
+};
 
 export const PromptInputFooter = ({
   className,
+  align = "block-end",
   ...props
 }: PromptInputFooterProps) => (
   <InputGroupAddon
-    align="block-end"
+    align={align}
     className={cn("justify-between gap-1", className)}
     {...props}
   />
