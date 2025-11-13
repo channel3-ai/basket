@@ -18,18 +18,24 @@ export async function generateSmartQueries(
   "use cache";
   
   try {
-    const hasImage = !!(imageData || imageUrl);
-    const imageContext = hasImage
-      ? "\n\nThe user has also attached an image. Consider whether the image should be included in each search query based on relevance."
-      : "";
+    const systemPrompt = `You are an expert shopping search optimizer.
 
-    const systemPrompt = `You are a shopping search assistant. Generate 2-4 optimized product search queries from natural language input.
+Your task: Given a user's input, generate up to 5 distinct, high-quality product search queries that best capture what the user wants.
 
 Guidelines:
-- Make queries specific and searchable (e.g., "button down shirt male black" not "nice shirt")
-- Include brand names when mentioned or relevant
-- Create diverse queries covering different aspects (style, brand, color)${imageContext ? '\n- Decide if the attached image should be included in each query based on relevance' : ''}
-- Keep queries concise and product-focused`;
+- Focus on understanding the user's intent, not just rephrasing.
+- Make each query specific, concise, and directly usable for product search.
+- Cover different possible interpretations or facets (style, brand, material, color, purpose, etc.).
+- Keep queries under ~10 words when possible.
+- Use natural shopping-style phrasing (e.g., "black leather ankle boots", "Nike running shoes for women").
+- Output only structured results — no reasoning or explanations.`;
+
+  const hasImage = !!(imageData || imageUrl);
+  const imageContextPrompt = `The user has also provided an image.
+
+For each generated query, decide intelligently whether the image should be included:
+- Include the image if it adds useful visual context (e.g., shows product type, color, or design).
+- Exclude it if it's irrelevant or would overly narrow results.`;
 
     // Build the user message with image if present
     const userMessage: Array<{ type: "text"; text: string } | { type: "image"; image: string }> = [
@@ -54,7 +60,7 @@ Guidelines:
           })
         ),
       }),
-      system: systemPrompt,
+      system: hasImage ? systemPrompt + imageContextPrompt : systemPrompt,
       messages: [
         {
           role: "user",

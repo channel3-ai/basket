@@ -6,9 +6,10 @@ import type { SearchQuery } from "@/lib/types/search";
 type SmartSearchThinkingProps = {
   mode: 'quick' | 'smart';
   queries?: SearchQuery[];
+  hasImage?: boolean;
 };
 
-export function SmartSearchThinking({ mode, queries = [] }: SmartSearchThinkingProps) {
+export function SmartSearchThinking({ mode, queries = [], hasImage = false }: SmartSearchThinkingProps) {
   const truncateQuery = (query: string, maxLength: number = 50) => {
     if (query.length <= maxLength) return query;
     return query.substring(0, maxLength) + '...';
@@ -27,9 +28,10 @@ export function SmartSearchThinking({ mode, queries = [] }: SmartSearchThinkingP
           <>
             {queries.map((searchQuery, index) => {
               const truncatedQuery = truncateQuery(searchQuery.query);
+              const shouldShowImageSuffix = hasImage && searchQuery.includeImage;
               return (
                 <Shimmer key={index} className="text-sm text-muted-foreground font-normal" duration={2.5} spread={3}>
-                  {searchQuery.includeImage 
+                  {shouldShowImageSuffix
                     ? `Searching for "${truncatedQuery}" with Image`
                     : `Searching for "${truncatedQuery}"`
                   }

@@ -32,6 +32,7 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
 
   const imageDataParam = storedImage?.type === 'base64' ? storedImage.data : undefined;
   const imageUrlParam = storedImage?.type === 'url' ? storedImage.data : undefined;
+  const hasSearchImage = Boolean(imageDataParam || imageUrlParam);
   
   
   // Quick search: simple one-step
@@ -124,6 +125,7 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
           <SmartSearchThinking 
             mode={mode} 
             queries={showQueries ? queries : []}
+            hasImage={hasSearchImage}
           />
         ) : error ? (
           <div className="product-grid-container">
