@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   PromptInput,
   PromptInputTextarea,
@@ -16,13 +17,29 @@ import type { FormEvent } from "react";
 
 export type SearchBarProps = {
   isCompact?: boolean;
-  onSubmit: (message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => void;
+  onSubmit?: (message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => void;
 };
 
 export function SearchBar({ isCompact = false, onSubmit }: SearchBarProps) {
+  const router = useRouter();
+
+  const handleSubmit = (message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => {
+    // If custom onSubmit is provided, use it
+    if (onSubmit) {
+      onSubmit(message, event);
+      return;
+    }
+
+    // Default behavior: navigate to search page with query
+    const query = message.text.trim();
+    if (query) {
+      router.push(`/search?q=${encodeURIComponent(query)}`);
+    }
+  };
+
   return (
     <div className="search-wrapper">
-      <PromptInput onSubmit={onSubmit} accept="image/*" multiple>
+      <PromptInput onSubmit={handleSubmit} accept="image/*" multiple>
         <PromptInputAttachments>
           {(attachment) => <PromptInputAttachment data={attachment} />}
         </PromptInputAttachments>

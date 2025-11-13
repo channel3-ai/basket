@@ -197,4 +197,30 @@
   .product-grid {
     @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
   }
+
+  /* Product Details Page */
+  .product-details-layout {
+    @apply grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12 max-w-7xl mx-auto;
+  }
+
+  .product-images-section {
+    @apply w-full;
+  }
+
+  .product-info-section {
+    @apply w-full lg:sticky lg:top-24 lg:self-start;
+  }
+
+  /* Thumbnail Gallery */
+  .thumbnail-grid {
+    @apply grid grid-cols-4 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-4 xl:grid-cols-5;
+  }
+
+  .thumbnail-button {
+    @apply relative overflow-hidden rounded-md border-2 border-transparent transition-all duration-200 hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+
+  .thumbnail-selected {
+    @apply border-primary ring-2 ring-primary/20;
+  }
 }
