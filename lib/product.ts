@@ -11,7 +11,7 @@ const client = new Channel3({
 export async function getProductById(productId: string): Promise<ProductDetail | null> {
   "use cache";
   cacheTag("product-detail");
-  cacheLife("hours");
+  cacheLife("days"); // Products rarely change, extend to 24 hours
 
   try {
     if (!productId || productId.trim() === "") {
