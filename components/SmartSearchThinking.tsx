@@ -18,10 +18,8 @@ const HARDCODED_PHRASES = [
 ];
 
 export function SmartSearchThinking({ mode, queries = [], hasImage = false }: SmartSearchThinkingProps) {
-  // Start at a random index for hardcoded phrases
-  const [currentIndex, setCurrentIndex] = useState(() => 
-    Math.floor(Math.random() * HARDCODED_PHRASES.length)
-  );
+  // Start at index 0 for hardcoded phrases
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
   const truncateQuery = (query: string, maxLength: number = 50) => {
