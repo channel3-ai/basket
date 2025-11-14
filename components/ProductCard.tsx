@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn, truncateText } from "@/lib/utils";
 import type { Product } from "@channel3/sdk/resources/products";
 
 export type ProductCardProps = {
@@ -18,6 +18,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
       sessionStorage.setItem("scrollPosition", window.scrollY.toString());
     }
   };
+
+  const displayTitle = truncateText(product.title);
 
   return (
     <Link href={`/product/${product.id}`} onClick={handleClick}>
@@ -42,7 +44,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
             <div className="space-y-1">
               <h3 className="font-semibold text-sm leading-tight line-clamp-2 h-[2.5rem]">
-                {product.title}
+                {displayTitle}
               </h3>
               <p className="text-muted-foreground text-xs uppercase tracking-wider">
                 {product.brand_name}
