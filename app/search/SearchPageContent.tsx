@@ -119,8 +119,8 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
             <div className="flex items-center justify-between mb-2">
               <Link href="/" className="flex-shrink-0">
                 <Image
-                  src="/wonton.png"
-                  alt="Wonton"
+                  src="/basket.png"
+                  alt="Basket"
                   width={48}
                   height={48}
                   className="hover:opacity-80 transition-opacity"
@@ -137,8 +137,8 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
             <div className="absolute left-4 flex items-center">
               <Link href="/" className="flex-shrink-0">
                 <Image
-                  src="/wonton.png"
-                  alt="Wonton"
+                  src="/basket.png"
+                  alt="Basket"
                   width={48}
                   height={48}
                   className="hover:opacity-80 transition-opacity"

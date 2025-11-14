@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Wonton - Shop Smarter with AI",
+  title: "Basket - Shop Smarter with AI",
   description: "Search and discover products with AI-powered search",
   icons: {
     icon: [

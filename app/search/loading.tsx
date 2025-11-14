@@ -14,8 +14,8 @@ export default function SearchLoading() {
             <div className="flex-1 flex justify-start">
             <Link href="/" className="flex-shrink-0">
               <Image
-                src="/wonton.png"
-                alt="Wonton"
+                src="/basket.png"
+                alt="Basket"
                 width={48}
                 height={48}
                 className="hover:opacity-80 transition-opacity"

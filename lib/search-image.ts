@@ -6,7 +6,7 @@ export type SearchImageData = {
   data: string;
 };
 
-const SEARCH_IMAGE_KEY = 'wonton-search-image';
+const SEARCH_IMAGE_KEY = 'basket-search-image';
 
 export function saveSearchImage(imageData: SearchImageData): void {
   if (typeof window === 'undefined') return;
