@@ -133,25 +133,24 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
             <SearchBar isCompact initialMode={mode} />
           </div>
           
-          {/* Desktop layout: centered with absolute positioning */}
-          <div className="hidden md:flex w-full max-w-7xl mx-auto relative items-center justify-center px-4">
-            <div className="absolute left-4 flex items-center">
-              <Link href="/" className="flex-0">
-                <Image
-                  src={appConfig.logo}
-                  alt={appConfig.name}
-                  width={48}
-                  height={48}
-                  className="hover:opacity-80 transition-opacity"
-                  priority
-                />
-              </Link>
+          {/* Desktop layout: three-column grid */}
+          <div className="hidden md:grid grid-cols-[auto_1fr_auto] items-center gap-4 w-full px-4">
+            <Link href="/">
+              <Image
+                src={appConfig.logo}
+                alt={appConfig.name}
+                width={48}
+                height={48}
+                className="hover:opacity-80 transition-opacity"
+                priority
+              />
+            </Link>
+            <div className="flex justify-center">
+              <div className="w-full max-w-2xl">
+                <SearchBar isCompact initialMode={mode} />
+              </div>
             </div>
-            <div className="w-full max-w-2xl">
-              <SearchBar isCompact initialMode={mode} />
-            </div>
-            <div className="absolute right-4 flex items-center">
-              {/* Show only logo between md (768px) and xl (1280px), full text on xl+ */}
+            <div className="flex items-center">
               <div className="xl:hidden">
                 <PoweredByChannel3 centered={false} showText={false} />
               </div>
