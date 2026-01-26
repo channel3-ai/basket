@@ -15,13 +15,8 @@ export const metadata: Metadata = {
   title: getPageTitle(),
   description: `Search and discover products with AI-powered search on ${appConfig.name}`,
   icons: {
-    icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: [
-      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
-    ],
+    icon: appConfig.logo,
+    apple: appConfig.logo,
   },
 };
 
