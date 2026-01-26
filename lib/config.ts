@@ -38,6 +38,16 @@ export const appConfig = {
   accentColor: "#202020",
 
   /**
+   * The title displayed on the home page above the search bar
+   */
+  homeTitle: "What can I help you find?",
+
+  /**
+   * The placeholder text shown in the search input field
+   */
+  searchPlaceholder: "Search for anything...",
+
+  /**
    * Category IDs to filter search results
    * If provided, only products from these categories will be returned.
    * Set to null or empty array to search all categories.

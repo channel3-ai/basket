@@ -26,6 +26,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { appConfig } from "@/lib/config";
 
 export type SearchBarProps = {
   isCompact?: boolean;
@@ -203,7 +204,7 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit, searchMode,
           </div>
           <div className="flex-1 min-w-0 max-w-full flex items-center min-h-[1.75rem] max-h-[1.75rem]">
             <PromptInputTextarea 
-              placeholder="Search for anything..."
+              placeholder={appConfig.searchPlaceholder}
               className="!min-h-[1.75rem] !max-h-[1.75rem] !h-[1.75rem] min-w-0 w-full !field-sizing-fixed !px-0 !py-0 text-base !leading-[1.75rem] overflow-x-auto overflow-y-hidden whitespace-nowrap break-keep resize-none scrollbar-hide"
               rows={1}
             />
@@ -211,7 +212,7 @@ function SearchBarInner({ isCompact = false, onSubmit, handleSubmit, searchMode,
         </div>
       ) : (
         <PromptInputTextarea 
-          placeholder="Search for anything..."
+          placeholder={appConfig.searchPlaceholder}
           className="text-2xl py-5"
         />
       )}
