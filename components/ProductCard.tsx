@@ -20,16 +20,21 @@ export function ProductCard({ product, className }: ProductCardProps) {
   };
 
   const displayTitle = truncateText(product.title);
+  
+  // Use the images array to get the main product image
+  const mainImage = product.images?.find(img => img.is_main_image) ?? product.images?.[0];
+  const imageUrl = mainImage?.url;
+  const imageAlt = mainImage?.alt_text ?? product.title;
 
   return (
     <Link href={`/product/${product.id}`} onClick={handleClick}>
       <Card className={cn("overflow-hidden shadow-sm hover:shadow-md transition-shadow h-full flex flex-col", className)}>
         <CardContent className="p-0 flex flex-col h-full">
           <div className="aspect-square w-full relative bg-muted">
-            {product.image_url ? (
+            {imageUrl ? (
             <Image
-              src={product.image_url}
-              alt={product.title}
+              src={imageUrl}
+              alt={imageAlt}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

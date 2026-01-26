@@ -15,8 +15,8 @@ importers:
         specifier: ^2.0.93
         version: 2.0.93(react@19.2.0)(zod@4.1.12)
       '@channel3/sdk':
-        specifier: ^2.4.0
-        version: 2.4.0
+        specifier: ^2.12.0
+        version: 2.12.0
       '@radix-ui/react-collapsible':
         specifier: ^1.1.12
         version: 1.1.12(@types/react-dom@19.2.3(@types/react@19.2.4))(@types/react@19.2.4)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -259,8 +259,8 @@ packages:
   '@braintree/sanitize-url@7.1.1':
     resolution: {integrity: sha512-i1L7noDNxtFyL5DmZafWy1wRVhGehQmzZaz1HiN5e7iylJMSZR7ekOV7NsIqa5qBldlLrsKv4HbgFUVlQrz8Mw==}
 
-  '@channel3/sdk@2.4.0':
-    resolution: {integrity: sha512-yoHjTWE7GAtRlSHo8g5H2X8gfhDASZYJwQ+YYW4Mv8F3Xg+ZTzA0mWD5lYvTReSEW3AZVkE/GaXJxagl3wdHLg==}
+  '@channel3/sdk@2.12.0':
+    resolution: {integrity: sha512-yiOtv0HmZGlS54n+/akiVnuprtJB8dy+N48qLo2Bjz3e355QkrPK5nvW7WxpBgWwN/upHOS+xSS8pg3m4Pp42w==}
 
   '@chevrotain/cst-dts-gen@11.0.3':
     resolution: {integrity: sha512-BvIKpRLeS/8UbfxXxgC33xOumsacaeCKAjAeLyOn7Pcp95HiRbrpl14S+9vaZLolnbssPIUuiUd8IvgkRyt6NQ==}
@@ -3763,7 +3763,7 @@ snapshots:
 
   '@braintree/sanitize-url@7.1.1': {}
 
-  '@channel3/sdk@2.4.0': {}
+  '@channel3/sdk@2.12.0': {}
 
   '@chevrotain/cst-dts-gen@11.0.3':
     dependencies:

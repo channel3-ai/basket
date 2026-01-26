@@ -17,9 +17,9 @@ export type ProductDetailsProps = {
 export function ProductDetails({ product }: ProductDetailsProps) {
   const router = useRouter();
   
-  // Get available images - use image_urls from API or fallback to variants
-  const images = product.image_urls && product.image_urls.length > 0
-    ? product.image_urls
+  // Get available images from the images array, fallback to variant images
+  const images = product.images && product.images.length > 0
+    ? product.images.map(img => img.url)
     : product.variants && product.variants.length > 0
     ? product.variants.map(v => v.image_url)
     : [];
