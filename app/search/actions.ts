@@ -5,6 +5,7 @@ import type { Product } from "@channel3/sdk/resources/products";
 import { generateObject } from "ai";
 import { z } from "zod";
 import type { SearchQuery } from "@/lib/types/search";
+import { appConfig } from "@/lib/config";
 
 // Re-export for consistency with performSmartSearch
 export { searchProducts as performSearch };
@@ -18,7 +19,7 @@ export async function generateSmartQueries(
   "use cache";
   
   try {
-    const systemPrompt = `You are an expert shopping search optimizer.
+    const systemPrompt = `You are an expert shopping search optimizer for ${appConfig.searchContext}.
 
 Your task: Given a user's input, generate up to 5 distinct, high-quality product search queries that best capture what the user wants.
 
@@ -27,7 +28,7 @@ Guidelines:
 - Make each query specific, concise, and directly usable for product search.
 - Cover different possible interpretations or facets (style, brand, material, color, purpose, etc.).
 - Keep queries under ~10 words when possible.
-- Use natural shopping-style phrasing (e.g., "black leather ankle boots", "Nike running shoes for women").
+- Use natural shopping-style phrasing relevant to this type of store.
 - Output only structured results — no reasoning or explanations.`;
 
   const hasImage = !!(imageData || imageUrl);

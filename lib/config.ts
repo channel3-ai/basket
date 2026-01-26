@@ -48,6 +48,13 @@ export const appConfig = {
   searchPlaceholder: "Search for anything...",
 
   /**
+   * Context about the app/store for AI-powered smart search
+   * This helps the AI generate more relevant search queries
+   * Example: "an auto parts store specializing in tires, wheels, and vehicle accessories"
+   */
+  searchContext: "a general shopping marketplace with a wide variety of products",
+
+  /**
    * Category IDs to filter search results
    * If provided, only products from these categories will be returned.
    * Set to null or empty array to search all categories.
