@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
         hostname: '**',
       },
     ],
+    // Disable Next.js image optimization for external images
+    // Many third-party sites have hotlink protection
+    // that blocks requests without proper Referer headers
+    unoptimized: true,
   },
   // Enable experimental features for better performance
   experimental: {
