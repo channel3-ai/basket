@@ -11,6 +11,7 @@ import { PoweredByChannel3 } from "@/components/PoweredByChannel3";
 import { useQuickSearch, useSmartQueries, useSmartSearchProducts } from "@/lib/useSearchQuery";
 import { useEffect, useState } from "react";
 import { getSearchImage, type SearchImageData } from "@/lib/search-image";
+import { appConfig } from "@/lib/config";
 
 type SearchPageContentProps = {
   query: string;
@@ -117,10 +118,10 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
           {/* Mobile layout: stacked */}
           <div className="w-full max-w-7xl mx-auto px-4 md:hidden">
             <div className="flex items-center justify-between mb-2">
-              <Link href="/" className="flex-shrink-0">
+              <Link href="/" className="flex-0">
                 <Image
-                  src="/basket.png"
-                  alt="Basket"
+                  src={appConfig.logo}
+                  alt={appConfig.name}
                   width={48}
                   height={48}
                   className="hover:opacity-80 transition-opacity"
@@ -135,10 +136,10 @@ export default function SearchPageContent({ query, mode, imageKey }: SearchPageC
           {/* Desktop layout: centered with absolute positioning */}
           <div className="hidden md:flex w-full max-w-7xl mx-auto relative items-center justify-center px-4">
             <div className="absolute left-4 flex items-center">
-              <Link href="/" className="flex-shrink-0">
+              <Link href="/" className="flex-0">
                 <Image
-                  src="/basket.png"
-                  alt="Basket"
+                  src={appConfig.logo}
+                  alt={appConfig.name}
                   width={48}
                   height={48}
                   className="hover:opacity-80 transition-opacity"

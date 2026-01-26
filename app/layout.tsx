@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
+import { appConfig, getPageTitle } from "@/lib/config";
+import { ConfigStyles } from "@/components/ConfigStyles";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -10,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Basket - Shop Smarter with AI",
-  description: "Search and discover products with AI-powered search",
+  title: getPageTitle(),
+  description: `Search and discover products with AI-powered search on ${appConfig.name}`,
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -31,6 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
+        <ConfigStyles />
         <QueryProvider>{children}</QueryProvider>
         <Analytics />
       </body>

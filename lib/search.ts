@@ -3,6 +3,7 @@
 import Channel3 from "@channel3/sdk";
 import type { Product } from "@channel3/sdk/resources/products";
 import { cacheTag, cacheLife } from "next/cache";
+import { appConfig } from "./config";
 
 const client = new Channel3({
   apiKey: process.env.CHANNEL3_API_KEY,
@@ -27,6 +28,10 @@ export async function searchProducts(
       return [];
     }
 
+    // Build filters with optional category restriction from config
+    const categoryIds = appConfig.categoryIds;
+    const hasCategoryFilter = categoryIds && categoryIds.length > 0;
+
     const products = await client.search.perform({
       query: hasQuery ? query.trim() : undefined,
       base64_image: hasImageData ? imageData : undefined,
@@ -34,6 +39,7 @@ export async function searchProducts(
       limit: 30,
       filters: {
         availability: ["InStock", "LimitedAvailability", "PreOrder"],
+        ...(hasCategoryFilter && { category_ids: [...categoryIds] }),
       },
     });
 

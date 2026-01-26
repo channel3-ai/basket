@@ -4,6 +4,7 @@ import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
 import { SearchBar } from "@/components/SearchBar";
 import { SmartSearchThinking } from "@/components/SmartSearchThinking";
 import { PoweredByChannel3 } from "@/components/PoweredByChannel3";
+import { appConfig } from "@/lib/config";
 
 export default function SearchLoading() {
   return (
@@ -12,10 +13,10 @@ export default function SearchLoading() {
         <div className="search-container-top">
           <div className="w-full max-w-7xl mx-auto flex items-center gap-2">
             <div className="flex-1 flex justify-start">
-            <Link href="/" className="flex-shrink-0">
+            <Link href="/" className="flex-0">
               <Image
-                src="/basket.png"
-                alt="Basket"
+                src={appConfig.logo}
+                alt={appConfig.name}
                 width={48}
                 height={48}
                 className="hover:opacity-80 transition-opacity"

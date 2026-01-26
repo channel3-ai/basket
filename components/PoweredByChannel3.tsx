@@ -1,6 +1,12 @@
 import Image from "next/image";
+import { appConfig } from "@/lib/config";
 
 export function PoweredByChannel3({ centered = true, showText = true }: { centered?: boolean; showText?: boolean }) {
+  // Don't render anything if showPoweredByChannel3 is disabled in config
+  if (!appConfig.showPoweredByChannel3) {
+    return null;
+  }
+
   return (
     <a 
       href="https://trychannel3.com" 
